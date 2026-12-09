@@ -1,0 +1,13 @@
+name: g2-line-follower
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - matplotlib
+  - jupyter
+  - pip
+  - pip:
+      - torch
+      - gymnasium
