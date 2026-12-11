@@ -1,0 +1,3 @@
+task,model,metric,value,seed
+G2,rule_based_expert,mean_offset_m,0.0203,0
+G2,rule_based_expert,max_offset_m,0.0941,0

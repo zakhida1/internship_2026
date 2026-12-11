@@ -2,12 +2,16 @@ name: g2-line-follower
 channels:
   - conda-forge
 dependencies:
-  - python=3.11
-  - numpy
-  - pandas
-  - matplotlib
-  - jupyter
-  - pip
-  - pip:
-      - torch
-      - gymnasium
+  # --- Week 1: simulation and rule-based baseline ---
+  - python=3.11        # programming language
+  - numpy              # arrays and math (simulation, sensors)
+  - matplotlib         # plots (robot path, figures)
+  - jupyter            # runs the notebooks (.ipynb)
+  # --- Planned (uncomment when used) ---
+  # - pandas           # result tables (weeks 2-3)
+  # - scikit-learn     # simple models and metrics (week 2)
+  # - scipy            # statistical tests (week 3)
+  # - pip              # needed for the pip block below
+  # - pip:
+  #     - torch        # neural network policy (weeks 2-3)
+  #     - gymnasium    # ready-made simulation environments (if needed)
