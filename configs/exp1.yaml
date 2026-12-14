@@ -1,0 +1,30 @@
+experiment: exp1_expert_baseline
+description: Simple 2D line follower, expert controller (kp) as baseline
+
+seeds: [0]                  # no randomness in the code yet, so a single run
+
+simulation:
+  dt: 0.05                  # time step, s (run(dt=0.05))
+  speed: 0.5                # forward speed, m/s (run(v=0.5))
+  max_steps: 800            # steps per run (run(steps=800))
+  start: [0.0, 0.0, 0.0]    # initial x, y, heading (x = y = th = 0.0)
+
+sensors:
+  count: 5                  # np.linspace(-0.2, 0.2, 5)
+  offsets: [-0.2, -0.1, 0.0, 0.1, 0.2]   # sideways positions, m
+  distance_ahead: 0.1       # sensors sit 0.1 m in front of the robot
+  width: 0.1                # width of the sensor response curve
+  noise_std: 0.0            # no sensor noise in the code yet
+
+track:
+  amplitude: 0.5            # line is y = 0.5*sin(0.8*x)
+  frequency: 0.8
+
+expert:
+  kp: 6.0                   # steering gain: turn rate = kp * line error
+  max_turn_rate: 3.0        # turn rate is clipped to +-3
+
+splits: not_defined_yet     # the code has a single track so far
+
+metrics:
+  - mean_offset             # mean distance from the line, m (off.mean())
