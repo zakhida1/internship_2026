@@ -1,0 +1,17 @@
+task,model,metric,value,seed
+G2,expert_P,success,1.0,0
+G2,expert_P,lap_time_s,31.35,0
+G2,expert_P,mean_offset_m,0.0223616949674718,0
+G2,expert_P,success,1.0,1
+G2,expert_P,lap_time_s,31.35,1
+G2,expert_P,mean_offset_m,0.02203454881173538,1
+G2,expert_P,success,1.0,2
+G2,expert_P,lap_time_s,31.400000000000002,2
+G2,expert_P,mean_offset_m,0.02392971067989653,2
+G2,expert_P,success,1.0,3
+G2,expert_P,lap_time_s,31.450000000000003,3
+G2,expert_P,mean_offset_m,0.025985227740021117,3
+G2,expert_P,success,1.0,4
+G2,expert_P,lap_time_s,31.3,4
+G2,expert_P,mean_offset_m,0.022928273895172782,4
+G2,expert_P,success_rate,1.0,all
