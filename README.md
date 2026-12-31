@@ -1,66 +1,50 @@
 # G2: Imitation-learning line-follower in simulation
 
 **Intern:** Nasiridinova Zakhida (I32)  **Mentor:** Tauheed Khan
-**Status:** Week 1 of 4 - simulation and rule-based baseline done
 
-## Research question
-How well does a line-following policy learned from expert demonstrations
-(behavior cloning) perform, and does adding expert corrections (DAgger)
-make it more robust to sensor noise and unseen situations?
+## Question
+Can behaviour cloning match a rule-based controller (P and PID) on a simulated line-following task with sensor noise and a changed track?
 
-## Approach
-1. **Simulation (week 1, done).** A 2D simulation written in Python.
-   A differential-drive robot with 5 line sensors follows a sine-shaped
-   line, y = 0.5 sin(0.8x).
-2. **Rule-based expert / baseline (week 1, done).** The expert turns the
-   robot towards the line using the weighted position of the sensor
-   readings. It is the reference for all later comparisons and also
-   generates the demonstrations.
-3. **Behavior cloning (week 2, planned).** A small model learns
-   the mapping sensor values -> turn rate from the expert demonstrations.
-4. **DAgger and robustness (week 3, planned).** The learned policy drives,
-   the expert relabels its states, and the data set grows. Both methods are
-   tested with sensor noise and different line shapes, 5 seeds each.
-5. **Report and poster (week 4, planned).**
-
-## Evaluation
-- Mean and maximum distance from the line (m)
-- Percentage of time on the line
-- Number of demonstrations needed
-- Results reported as mean over 5 seeds
-
-## Week 1 results
-| Model | Metric | Value |
-|---|---|---|
-| Rule-based expert | Mean offset (m) | 0.0203 |
-| Rule-based expert | Max offset (m) | 0.0941 |
-
-Raw numbers: `results/baseline.csv`
-(columns: task, model, metric, value, seed).
-
-## Repository structure
-- `notebooks/` - Colab notebooks (`01_baseline.ipynb`)
-- `results/` - result tables (CSV)
-- `docs/` - proposal and other documents
-- `environment.yml` - packages needed to run the project
+## Simulation and data
+A 2D simulation in Python (no external dataset). A robot with 5 line sensors follows the line y = 0.5 sin(0.8x). The changed track is y = 0.5 sin(1.2x). Demonstrations: 40 expert runs (seeds 100-139). Test seeds: 0-4. See `docs/data_card.md`.
 
 ## How to run
-**In Google Colab (easiest):**
-1. Open `notebooks/01_baseline.ipynb` from this repository in Colab.
-2. Choose Runtime -> Run all.
-3. The notebook plots the robot path, saves the expert demonstrations to
-   `demo_expert.npz` and writes `results/baseline.csv`.
+Google Colab: open a notebook from `notebooks/` and run all cells.
 
-**On your own computer:**
+Local computer:
 1. `conda env create -f environment.yml`
 2. `conda activate g2-line-follower`
-3. `jupyter notebook` and open `notebooks/01_baseline.ipynb`
+3. `jupyter notebook`
+
+| Notebook | Content |
+|---|---|
+| `00_explore.ipynb` | Simulation and rule-based baseline |
+| `02_main_experiment_1.ipynb` | Behaviour cloning of the P controller |
+| `03_ablation.ipynb` | Sensor noise test |
+| `03_stats.ipynb` | Statistical tests |
+| `04_pid_experiment.ipynb` | PID controller and its cloned policy |
+| `05_pid_noise_track.ipynb` | PID with noise and changed track |
+
+Figures 1 and 2: `python scripts/make_figures.py`. Figure 3: notebook 05.
+
+## Results (mean of 5 seeds)
+Changed track:
+
+| Model | Success, 200% noise | Success, 400% noise |
+|---|---|---|
+| P controller | 1.0 | 0.2 |
+| PID controller | 1.0 | 0.2 |
+| Cloned PID policy | 0.8 | 0.0 |
+| Noise-trained cloned PID policy | 1.0 | 0.2 |
+
+On the original track, all four models succeeded in every run at all noise levels (0-400%).
+
+![PID noise and track test](figures/fig3_pid_noise_track.png)
 
 ## Limitations
-- The simulation is a simple 2D model, not a physics engine, so results
-  may not transfer to a real robot.
-- Week 1 contains only the rule-based baseline. The learned policies are
-  not trained yet.
+- Simple 2D simulation, not a physics engine; not tested on a real robot.
+- Only 5 test seeds.
+- DAgger was not implemented.
 
 ## References
-To be added.
+See `docs/literature.md`
